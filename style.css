@@ -1,0 +1,105 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #111;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-size: 24px;
+    z-index: 10;
+}
+
+#high-score-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 24px;
+    z-index: 10;
+} /* Adicionado: Estilo para exibição do recorde */
+
+#player {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #00ffcc;
+    border-radius: 50%;
+    bottom: 50px;
+    left: 50%;
+   /* transform: translateX(-50%); - Bloqueia ir para o lado direito */
+    transition: left 0.1s ease-out;
+}
+
+.star {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: yellow;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.star.red {
+    background: red; /* Adicionado: Classe para estrelas vermelhas (inimigos) */
+}
+
+.star.power {
+    background: blue; /* Adicionado: Classe para estrelas azuis (power-ups) */
+}
+
+@keyframes fall {
+    from { top: -50px; }
+    to { top: 100vh; }
+}
+
+#missed-yellow {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    color: white;
+    font-size: 24px;
+    z-index: 10;
+}
+
+#game-over {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    font-size: 32px;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+} /* Adicionado: Estilo para tela de Game Over */
+
+#game-over h1 {
+    margin: 0;
+}
+
+#game-over button {
+    font-size: 24px;
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+#game-over p:not(#final-score):not(#high-score) {
+    color: red;
+    font-size: 20px;
+    margin: 10px 0;
+}
